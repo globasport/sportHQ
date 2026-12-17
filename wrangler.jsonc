@@ -5,9 +5,26 @@
   "compatibility_date": "2026-12-16",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "routes": [
+    { "pattern": "www.globalsportbusiness.com", "custom_domain": true }
+  ],
+  "vars": {
+    "APP_MODE": "site",
+    "NEXT_PUBLIC_SITE_URL": "https://www.globalsportbusiness.com",
+    "NEXT_PUBLIC_SITE_NAME": "Global Sport Business"
+  },
   "env": {
     "admin": {
-      "name": "sportbusiness-admin"
+      "name": "sportbusiness-admin",
+      "routes": [
+        { "pattern": "admin.globalsportbusiness.com", "custom_domain": true }
+      ],
+      "vars": {
+        "APP_MODE": "admin",
+        "NEXT_PUBLIC_SITE_URL": "https://www.globalsportbusiness.com",
+        "NEXT_PUBLIC_SITE_NAME": "Global Sport Business",
+        "SITE_REVALIDATE_URL": "https://www.globalsportbusiness.com"
+      }
     }
   }
 }
