@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Brand colour (the red used for section titles, accents and the Accept button) */
+@theme {
+  --color-brand: #e10916;
+  --color-brand-dark: #b8000d;
+}
+
+/* Fonts are loaded with next/font in (site)/layout.tsx and exposed as CSS variables */
+@theme inline {
+  --font-body: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-aleo), Georgia, "Times New Roman", serif;
+}
+
+/* ---------- Article body (rendered Markdown) ---------- */
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #1c1c1c;
+  overflow-wrap: anywhere;
+}
+.article-body > * + * { margin-top: 1.25rem; }
+.article-body h1,
+.article-body h2,
+.article-body h3,
+.article-body h4 {
+  font-family: var(--font-aleo), Georgia, serif;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #000;
+}
+.article-body h1 { font-size: 2.5rem; line-height: 1.1; }
+.article-body h2 { font-size: 1.75rem; margin-top: 2.5rem; }
+.article-body h3 { font-size: 1.4rem; margin-top: 2rem; }
+.article-body h4 { font-size: 1.15rem; margin-top: 1.5rem; }
+.article-body h1 + *, .article-body h2 + *, .article-body h3 + *, .article-body h4 + * { margin-top: 0.75rem; }
+.article-body a { color: var(--color-brand, #e10916); font-weight: 500; text-decoration: none; }
+.article-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.article-body strong { font-weight: 700; color: #000; }
+.article-body ul { list-style: disc; padding-left: 1.5rem; }
+.article-body ol { list-style: decimal; padding-left: 1.5rem; }
+.article-body li + li { margin-top: 0.4rem; }
+.article-body li::marker { color: var(--color-brand, #e10916); }
+.article-body hr { border: 0; border-top: 2px solid #000; width: 3rem; margin: 2.5rem 0; }
+
+/* Pull-quote look: big red quotation mark, centred serif text */
+.article-body blockquote {
+  position: relative;
+  margin: 2.75rem auto;
+  padding: 3.5rem 1rem 0;
+  max-width: 34rem;
+  text-align: center;
+  border: 0;
+  font-family: var(--font-aleo), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.4;
+  font-style: normal;
+  color: #000;
+}
+.article-body blockquote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  line-height: 1;
+  color: var(--color-brand, #e10916);
+}
+.article-body blockquote p { margin: 0; }
+.article-body blockquote p + p { margin-top: 0.75rem; }
+
+.article-body code { font-size: 0.9em; background: #f1f1f1; padding: 0.15em 0.4em; }
+.article-body pre { background: #111; color: #f5f5f5; padding: 1rem 1.25rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; }
+.article-body pre code { background: none; padding: 0; color: inherit; }
+.article-body table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+.article-body th, .article-body td { border: 1px solid #d4d4d4; padding: 0.5rem 0.75rem; text-align: left; }
+.article-body th { background: #f5f5f5; font-weight: 700; }
+
+/* Network ads: when AdSense has nothing to show, collapse the slot completely (no empty gap) */
+.network-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }

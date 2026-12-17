@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-site
+.next-admin
+next-env.d.ts
+tsconfig.tsbuildinfo
+
+# env files hold secrets: never commit them (the *.example templates are safe to commit)
+.env
+.env.*
+!.env.*.example
+
+# Cloudflare build output
+.open-next
+.wrangler
+.dev.vars
