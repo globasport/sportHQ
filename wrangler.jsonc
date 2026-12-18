@@ -17,7 +17,7 @@
     "admin": {
       "name": "sportbusiness-admin",
       "routes": [
-        { "pattern": "admin.globalsportbusiness.com", "custom_domain": true }
+        { "pattern": "admin.globalsportbusiness.com", "custom_domain": true, "zone_name": "globalsportbusiness.com" }
       ],
       "vars": {
         "APP_MODE": "admin",
