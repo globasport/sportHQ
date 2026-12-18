@@ -16,9 +16,7 @@
   "env": {
     "admin": {
       "name": "sportbusiness-admin",
-      "routes": [
-        { "pattern": "admin.globalsportbusiness.com", "custom_domain": true, "zone_name": "globalsportbusiness.com" }
-      ],
+      "workers_dev": true,
       "vars": {
         "APP_MODE": "admin",
         "NEXT_PUBLIC_SITE_URL": "https://www.globalsportbusiness.com",
